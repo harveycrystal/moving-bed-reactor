@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>移動床反應器互動式教學</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Chemical Engineering Interactive Lesson</p>
+          <h1>移動床反應器互動式教學</h1>
+          <p class="subtitle">
+            觀察反應物流體由下而上、固體觸媒由上而下的逆流接觸，並追蹤失活觸媒如何經提升管送入再生器後回到反應器。
+          </p>
+        </div>
+        <div class="status-box" aria-live="polite">
+          <span>目前操作狀態</span>
+          <strong id="statusText">連續穩定運轉</strong>
+        </div>
+      </header>
+
+      <section class="layout">
+        <aside class="lesson-panel" aria-label="教學步驟">
+          <div class="panel-heading">
+            <span class="section-label">Lesson</span>
+            <h2>學習流程</h2>
+          </div>
+          <ol class="lesson-list" id="lessonList">
+            <li class="active" data-step="0">
+              <button type="button"><span>1</span><strong>主反應器逆流接觸</strong></button>
+            </li>
+            <li data-step="1">
+              <button type="button"><span>2</span><strong>進料預熱與分布</strong></button>
+            </li>
+            <li data-step="2">
+              <button type="button"><span>3</span><strong>產物流體排出</strong></button>
+            </li>
+            <li data-step="3">
+              <button type="button"><span>4</span><strong>觸媒排出與提升</strong></button>
+            </li>
+            <li data-step="4">
+              <button type="button"><span>5</span><strong>再生與回送</strong></button>
+            </li>
+            <li data-step="5">
+              <button type="button"><span>6</span><strong>型式與工程應用</strong></button>
+            </li>
+          </ol>
+
+          <article class="explain-card">
+            <h3 id="lessonTitle">主反應器逆流接觸</h3>
+            <p id="lessonText"></p>
+          </article>
+        </aside>
+
+        <section class="workspace" aria-label="移動床反應器互動圖">
+          <div class="diagram-stage">
+            <svg id="reactorDiagram" viewBox="0 0 1120 720" role="img" aria-labelledby="diagramTitle diagramDesc">
+              <title id="diagramTitle">移動床反應器與觸媒再生循環流程圖</title>
+              <desc id="diagramDesc">
+                反應物流體經泵與管殼式換熱器後從底部進入反應器，與向下移動的固體觸媒逆流接觸。失活觸媒經排料閥、提升管、再生器與進料斗後回到反應器頂部。
+              </desc>
+              <defs>
+                <linearGradient id="reactorFill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#f9b25f" />
+                  <stop offset="45%" stop-color="#f4d28c" />
+                  <stop offset="100%" stop-color="#79c7e7" />
+                </linearGradient>
+                <linearGradient id="pipeFill" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0%" stop-color="#9bd7e2" />
+                  <stop offset="100%" stop-color="#5bb0c5" />
+                </linearGradient>
+                <linearGradient id="hotCool" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#f27b4f" />
+                  <stop offset="100%" stop-color="#4da6d8" />
+                </linearGradient>
+                <marker id="arrowBlue" markerWidth="28" markerHeight="22" refX="25" refY="11" viewBox="0 0 28 22" orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M3,3 L3,19 L26,11 z" fill="#087eb5" />
+                </marker>
+                <marker id="arrowOrange" markerWidth="28" markerHeight="22" refX="25" refY="11" viewBox="0 0 28 22" orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M3,3 L3,19 L26,11 z" fill="#df7d20" />
+                </marker>
+                <marker id="arrowBrown" markerWidth="28" markerHeight="22" refX="25" refY="11" viewBox="0 0 28 22" orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M3,3 L3,19 L26,11 z" fill="#6d5139" />
+                </marker>
+                <marker id="arrowRed" markerWidth="28" markerHeight="22" refX="25" refY="11" viewBox="0 0 28 22" orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M3,3 L3,19 L26,11 z" fill="#c83f2b" />
+                </marker>
+              </defs>
+
+              <g class="clickable" data-part="regenerator" tabindex="0" role="button" aria-label="再生器">
+                <path class="vessel-small" d="M184 56 C184 35 268 35 268 56 L268 215 C268 244 184 244 184 215 Z" />
+                <ellipse cx="226" cy="56" rx="42" ry="18" class="cap" />
+                <g class="regen-bed" aria-hidden="true">
+                  <circle cx="202" cy="122" r="5" />
+                  <circle cx="219" cy="118" r="5" />
+                  <circle cx="237" cy="124" r="5" />
+                  <circle cx="254" cy="118" r="5" />
+                  <circle cx="195" cy="142" r="5" />
+                  <circle cx="212" cy="146" r="5" />
+                  <circle cx="229" cy="140" r="5" />
+                  <circle cx="247" cy="146" r="5" />
+                  <circle cx="260" cy="140" r="5" />
+                  <circle cx="202" cy="164" r="5" />
+                  <circle cx="220" cy="160" r="5" />
+                  <circle cx="238" cy="166" r="5" />
+                  <circle cx="255" cy="160" r="5" />
+                  <circle cx="210" cy="186" r="5" />
+                  <circle cx="228" cy="182" r="5" />
+                  <circle cx="246" cy="188" r="5" />
+                </g>
+                <text x="88" y="136">再生器</text>
+                <path class="utility red" d="M184 190 L86 218" />
+                <text x="36" y="224" class="red-text">空氣</text>
+                <path class="utility gray" d="M226 38 L226 10" />
+                <text x="186" y="28">煙氣</text>
+              </g>
+
+              <g class="clickable" data-part="liftPipe" tabindex="0" role="button" aria-label="提升管">
+                <path class="lift-pipe" d="M154 660 L154 272 C154 238 182 218 214 218" />
+                <path id="liftGasDots" class="flow-dot gas-flow" d="M154 660 L154 272 C154 238 182 218 214 218" />
+                <text x="66" y="454">提升管</text>
+                <path class="utility blue" d="M108 674 L154 674 L154 660" />
+                <text x="42" y="690" class="blue-text">提升氣體</text>
+              </g>
+
+              <g class="clickable" data-part="hopper" tabindex="0" role="button" aria-label="進料斗與鎖氣器">
+                <path class="hopper" d="M460 70 C460 42 584 42 584 70 L584 190 L550 256 L494 256 L460 190 Z" />
+                <ellipse cx="522" cy="70" rx="62" ry="24" class="cap" />
+                <rect x="500" y="256" width="44" height="36" class="lockhopper" />
+                <text x="602" y="92">進料斗 / 鎖氣器</text>
+                <text x="602" y="132">再生觸媒</text>
+                <path class="catalyst-pipe" d="M268 124 L460 124" />
+                <path id="regenCatalystDots" class="flow-dot regen-catalyst-flow" d="M268 124 L460 124" />
+                <path class="fresh-catalyst-drop" d="M522 232 L522 270 L522 292" />
+                <path id="freshCatalystDots" class="flow-dot fresh-catalyst-flow" d="M522 232 L522 270 L522 292" />
+              </g>
+
+              <g class="clickable" data-part="reactor" tabindex="0" role="button" aria-label="移動床反應器">
+                <path class="reactor-shell" d="M430 318 C430 260 486 232 522 232 C558 232 614 260 614 318 L614 575 C614 638 570 684 522 684 C474 684 430 638 430 575 Z" />
+                <path class="reactor-fill" d="M456 334 C456 292 497 270 522 270 C547 270 588 292 588 334 L588 570 C588 616 558 650 522 650 C486 650 456 616 456 570 Z" />
+                <path class="bed-layer" d="M456 420 C492 408 552 436 588 420 L588 572 C588 622 554 650 522 650 C490 650 456 622 456 572 Z" />
+                <text x="644" y="392">移動床反應器</text>
+                <text x="494" y="504" class="bed-label">移動床層</text>
+                <path class="label-line" d="M636 404 L588 460" />
+              </g>
+
+              <g class="clickable" data-part="distributor" tabindex="0" role="button" aria-label="分布器">
+                <path class="distributor" d="M466 610 C498 628 546 628 578 610" />
+                <circle cx="488" cy="606" r="5" />
+                <circle cx="522" cy="616" r="5" />
+                <circle cx="556" cy="606" r="5" />
+                <text x="600" y="634">分布器</text>
+              </g>
+
+              <g class="clickable" data-part="dischargeValve" tabindex="0" role="button" aria-label="排料閥">
+                <path class="spent-catalyst" d="M522 650 L522 688 L308 688 C230 688 196 668 168 638" />
+                <path id="spentCatalystDots" class="flow-dot catalyst-flow" d="M522 650 L522 688 L308 688 C230 688 196 668 168 638" />
+                <circle cx="522" cy="690" r="24" class="valve" />
+                <path d="M504 674 L540 706 M540 674 L504 706" class="valve-mark" />
+                <text x="388" y="672">排料閥</text>
+              </g>
+
+              <g class="clickable" data-part="pump" tabindex="0" role="button" aria-label="泵">
+                <path class="feed-pipe" d="M724 660 L642 660 L642 618 L588 618" />
+                <path id="reactantDots" class="flow-dot liquid-flow" d="M724 660 L642 660 L642 618 L588 618" />
+                <circle cx="770" cy="660" r="34" class="pump" />
+                <circle cx="770" cy="660" r="11" class="pump-core" />
+                <path class="pump-base" d="M732 696 L808 696" />
+                <text x="742" y="716">泵</text>
+                <text x="610" y="694">反應物流體</text>
+              </g>
+
+              <g class="clickable" data-part="heatExchanger" tabindex="0" role="button" aria-label="管殼式換熱器">
+                <rect x="850" y="340" width="92" height="244" rx="42" class="exchanger-shell" />
+                <path class="tube hot" d="M874 372 L874 552" />
+                <path class="tube hot" d="M896 372 L896 552" />
+                <path class="tube hot" d="M918 372 L918 552" />
+                <path class="utility red" d="M942 390 L1015 360" />
+                <path class="utility blue" d="M942 536 L1015 566" />
+                <text x="956" y="462" transform="rotate(90 956 462)">管殼式換熱器</text>
+                <path class="feed-pipe" d="M896 584 C850 590 802 596 770 626" />
+                <path id="preheatDots" class="flow-dot liquid-flow" d="M896 584 C850 590 802 596 770 626" />
+              </g>
+
+              <g class="clickable" data-part="productOutlet" tabindex="0" role="button" aria-label="產物出口">
+                <path class="product-pipe" d="M614 320 L706 284" />
+                <path id="productDots" class="flow-dot product-flow" d="M614 320 L706 284" />
+                <text x="720" y="286">產物出口</text>
+                <text x="646" y="362">產物流體</text>
+              </g>
+
+              <g class="motion-arrows" aria-hidden="true">
+                <path class="up-arrow" d="M522 610 L522 302" />
+                <path class="down-arrow" d="M522 280 L522 560" />
+                <text x="536" y="364" class="blue-text">流體上升</text>
+                <text x="346" y="454" class="brown-text">觸媒下降</text>
+              </g>
+
+              <g id="catalystParticles"></g>
+              <g id="fluidBubbles"></g>
+            </svg>
+          </div>
+
+          <div class="controls" aria-label="操作參數">
+            <label>
+              反應物流量
+              <span id="flowValue">60%</span>
+              <input id="flowControl" type="range" min="20" max="100" value="60" />
+            </label>
+            <label>
+              觸媒下移速度
+              <span id="solidValue">慢速</span>
+              <input id="solidControl" type="range" min="1" max="5" value="2" />
+            </label>
+            <label>
+              再生強度
+              <span id="regenValue">標準</span>
+              <input id="regenControl" type="range" min="1" max="5" value="3" />
+            </label>
+            <button id="toggleRun" type="button" aria-pressed="true">暫停動畫</button>
+          </div>
+        </section>
+
+        <aside class="info-panel" aria-label="元件說明">
+          <div class="panel-heading">
+            <span class="section-label">Inspect</span>
+            <h2 id="partTitle">移動床反應器</h2>
+          </div>
+          <p id="partText"></p>
+          <dl class="metric-grid">
+            <div>
+              <dt>接觸效率</dt>
+              <dd id="contactValue">78%</dd>
+            </div>
+            <div>
+              <dt>觸媒活性</dt>
+              <dd id="activityValue">84%</dd>
+            </div>
+            <div>
+              <dt>壓降風險</dt>
+              <dd id="pressureValue">中</dd>
+            </div>
+            <div>
+              <dt>連續操作</dt>
+              <dd>可行</dd>
+            </div>
+          </dl>
+
+          <article class="application-card">
+            <h3>教學重點</h3>
+            <ul>
+              <li>適合氣固反應，固體粒子緩慢下降，氣體或流體向上流動。</li>
+              <li>常見型式包含逆流立式、十字流式、移動爐格子型、旋轉爐式與多段爐式。</li>
+              <li>工程應用包含煉鐵反應裝置、礦石煅燒、垃圾焚化與觸媒連續再生製程。</li>
+            </ul>
+          </article>
+
+          <article class="quiz-card">
+            <h3>快速檢核</h3>
+            <p>移動床反應器的核心接觸方式是哪一種？</p>
+            <div class="quiz-options">
+              <button type="button" data-correct="false">流體與觸媒都由上往下同向流動</button>
+              <button type="button" data-correct="true">流體由下往上，觸媒由上往下逆流接觸</button>
+              <button type="button" data-correct="false">反應物完全不經過固體粒子床層</button>
+            </div>
+            <p id="quizFeedback" class="feedback" aria-live="polite"></p>
+          </article>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
